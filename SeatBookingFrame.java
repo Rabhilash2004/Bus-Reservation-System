@@ -1,0 +1,398 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
+ */
+package projectbus;
+import javax.swing.*;
+import java.awt.*;
+/**
+ *
+ * @author abhil
+ */
+public class SeatBookingFrame extends javax.swing.JFrame {
+    
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(SeatBookingFrame.class.getName());
+
+    /**
+     * Creates new form SeatBookingFrame
+     */
+    public SeatBookingFrame() {
+        initComponents();
+    }
+    private String username;
+private int busId;
+private String busName;
+private int fare;
+private String travelDate;
+private int selectedSeat = -1;
+private javax.swing.JButton[] seatButtons;
+
+public SeatBookingFrame(String username, int busId, String busName, int fare, String travelDate) {
+    this.username = username;
+    this.busId = busId;
+    this.busName = busName;
+    this.fare = fare;
+    this.travelDate = travelDate;
+    initComponents();
+
+    // styling
+    UIUtil.styleFrame(this);
+
+    // unify size & look of seat buttons created by GUI builder
+    seatButtons = new javax.swing.JButton[]{
+        s1,s2,s3,s4, s5,s6,s7,s8, s9,s10,s11,s12, s13,s14,s15,s16, s17,s18,s19,s20
+    };
+
+    for (javax.swing.JButton b : seatButtons) {
+        b.setPreferredSize(new java.awt.Dimension(60, 40));
+        b.setFont(b.getFont().deriveFont(13f));
+    }
+
+    // add a small legend to the right (Available / Selected / Booked)
+    JPanel legend = new JPanel();
+    legend.setLayout(new BoxLayout(legend, BoxLayout.Y_AXIS));
+    JPanel row1 = new JPanel(new FlowLayout(FlowLayout.LEFT,6,6));
+    row1.add(UIUtil.colorBox(java.awt.Color.GREEN,18));
+    row1.add(new JLabel(" Available"));
+    JPanel row2 = new JPanel(new FlowLayout(FlowLayout.LEFT,6,6));
+    row2.add(UIUtil.colorBox(java.awt.Color.ORANGE,18));
+    row2.add(new JLabel(" Selected"));
+    JPanel row3 = new JPanel(new FlowLayout(FlowLayout.LEFT,6,6));
+    row3.add(UIUtil.colorBox(java.awt.Color.LIGHT_GRAY,18));
+    row3.add(new JLabel(" Booked"));
+
+    legend.add(row1); legend.add(row2); legend.add(row3);
+    // place legend in the content pane (GroupLayout allows add, but easiest is to add to the root pane's EAST)
+    legend.setBounds(400, 150, 160, 120);
+    getContentPane().add(legend);
+    getContentPane().setLayout(null); // crude but effective
+
+    // finish setup
+    setupSeatsArray();
+    markBookedSeats();
+    lblSelectedSeat.setText("Selected: -");
+}
+private void setupSeatsArray() {
+    seatButtons = new javax.swing.JButton[]{
+        s1,s2,s3,s4, s5,s6,s7,s8, s9,s10,s11,s12, s13,s14,s15,s16, s17,s18,s19,s20
+    };
+
+    for (int i = 0; i < seatButtons.length; i++) {
+        final int seatNo = i + 1;
+       seatButtons[i].setBackground(java.awt.Color.GREEN);
+       seatButtons[i].setOpaque(true);
+       seatButtons[i].setBorderPainted(false);
+       seatButtons[i].setEnabled(true);
+        // remove any existing listeners: (safe)
+        for(java.awt.event.ActionListener al : seatButtons[i].getActionListeners()){
+            seatButtons[i].removeActionListener(al);
+        }
+        seatButtons[i].addActionListener(ae -> {
+            // if already booked, ignore
+            if (!seatButtons[seatNo-1].isEnabled()) return;
+            // reset previous
+            if (selectedSeat != -1) {
+                seatButtons[selectedSeat-1].setBackground(java.awt.Color.GREEN);
+            }
+            selectedSeat = seatNo;
+            seatButtons[seatNo-1].setBackground(java.awt.Color.ORANGE);
+            lblSelectedSeat.setText("Selected: " + selectedSeat);
+        });
+    }
+}
+private void markBookedSeats() {
+    try (java.sql.Connection con = DBConnection.getConnection();
+         java.sql.PreparedStatement pst = con.prepareStatement(
+             "SELECT seat_no FROM bookings WHERE bus_id=? AND travel_date=?")) {
+        pst.setInt(1, busId);
+        pst.setDate(2, java.sql.Date.valueOf(travelDate));
+        java.sql.ResultSet rs = pst.executeQuery();
+        java.util.Set<Integer> booked = new java.util.HashSet<>();
+        while (rs.next()) booked.add(rs.getInt("seat_no"));
+        for (int i = 0; i < seatButtons.length; i++) {
+            if (booked.contains(i+1)) {
+                seatButtons[i].setEnabled(false);
+                seatButtons[i].setBackground(java.awt.Color.LIGHT_GRAY);
+            } else {
+                seatButtons[i].setEnabled(true);
+                seatButtons[i].setBackground(java.awt.Color.GREEN);
+            }
+        }
+    } catch (Exception ex) {
+        ex.printStackTrace();
+        javax.swing.JOptionPane.showMessageDialog(this, "Error loading booked seats.");
+    }
+}
+
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
+     */
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        s1 = new javax.swing.JButton();
+        s2 = new javax.swing.JButton();
+        s3 = new javax.swing.JButton();
+        s4 = new javax.swing.JButton();
+        s5 = new javax.swing.JButton();
+        s6 = new javax.swing.JButton();
+        s7 = new javax.swing.JButton();
+        s8 = new javax.swing.JButton();
+        s9 = new javax.swing.JButton();
+        s10 = new javax.swing.JButton();
+        s11 = new javax.swing.JButton();
+        s12 = new javax.swing.JButton();
+        s13 = new javax.swing.JButton();
+        s14 = new javax.swing.JButton();
+        s15 = new javax.swing.JButton();
+        s16 = new javax.swing.JButton();
+        s17 = new javax.swing.JButton();
+        s18 = new javax.swing.JButton();
+        s19 = new javax.swing.JButton();
+        s20 = new javax.swing.JButton();
+        btnConfirm = new javax.swing.JButton();
+        btnBack = new javax.swing.JButton();
+        lblSelectedSeat = new javax.swing.JLabel();
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        s1.setText("01");
+
+        s2.setText("02");
+
+        s3.setText("03");
+
+        s4.setText("04");
+
+        s5.setText("05");
+        s5.addActionListener(this::s5ActionPerformed);
+
+        s6.setText("06");
+
+        s7.setText("07");
+
+        s8.setText("08");
+
+        s9.setText("09");
+
+        s10.setText("10");
+
+        s11.setText("11");
+
+        s12.setText("12");
+
+        s13.setText("13");
+
+        s14.setText("14");
+
+        s15.setText("15");
+
+        s16.setText("16");
+
+        s17.setText("17");
+
+        s18.setText("18");
+
+        s19.setText("19");
+
+        s20.setText("20");
+
+        btnConfirm.setText("Confirm Booking");
+        btnConfirm.addActionListener(this::btnConfirmActionPerformed);
+
+        btnBack.setText("Back");
+        btnBack.addActionListener(this::btnBackActionPerformed);
+
+        lblSelectedSeat.setText("Selected: -");
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(14, 14, 14)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(s10)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(s20))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(s9)
+                            .addComponent(s8)
+                            .addComponent(s7)
+                            .addComponent(s6)
+                            .addComponent(s5)
+                            .addComponent(s4)
+                            .addComponent(s3)
+                            .addComponent(s2)
+                            .addComponent(s1))
+                        .addGap(30, 30, 30)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(s11)
+                            .addComponent(s12)
+                            .addComponent(s13)
+                            .addComponent(s14)
+                            .addComponent(s15)
+                            .addComponent(s16)
+                            .addComponent(s17)
+                            .addComponent(s18)
+                            .addComponent(s19))))
+                .addGap(88, 88, 88)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(btnConfirm)
+                    .addComponent(lblSelectedSeat)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(9, 9, 9)
+                        .addComponent(btnBack)))
+                .addContainerGap(49, Short.MAX_VALUE))
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(17, 17, 17)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(s1)
+                    .addComponent(s11))
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(s2)
+                    .addComponent(s12)
+                    .addComponent(lblSelectedSeat))
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(s3)
+                    .addComponent(s13)
+                    .addComponent(btnConfirm))
+                .addGap(29, 29, 29)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(s4)
+                    .addComponent(s14)
+                    .addComponent(btnBack))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(s5)
+                    .addComponent(s15))
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(s6)
+                    .addComponent(s16))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(s7)
+                    .addComponent(s17))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(s8)
+                    .addComponent(s18))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(s9)
+                    .addComponent(s19))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(s10)
+                    .addComponent(s20))
+                .addContainerGap(105, Short.MAX_VALUE))
+        );
+
+        pack();
+    }// </editor-fold>//GEN-END:initComponents
+
+    private void btnConfirmActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnConfirmActionPerformed
+if (selectedSeat == -1) {
+    javax.swing.JOptionPane.showMessageDialog(this, "Select a seat first.");
+    return;
+}
+
+try (java.sql.Connection con = DBConnection.getConnection();
+     java.sql.PreparedStatement pstCheck = con.prepareStatement(
+            "SELECT COUNT(*) AS cnt FROM bookings WHERE bus_id=? AND travel_date=? AND seat_no=?")) {
+
+    pstCheck.setInt(1, busId);
+    pstCheck.setDate(2, java.sql.Date.valueOf(travelDate));
+    pstCheck.setInt(3, selectedSeat);
+    java.sql.ResultSet rs = pstCheck.executeQuery();
+    rs.next();
+    if (rs.getInt("cnt") > 0) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Seat already booked. Choose another.");
+        markBookedSeats();
+        selectedSeat = -1;
+        lblSelectedSeat.setText("Selected: -");
+        return;
+    }
+
+    try (java.sql.PreparedStatement pst = con.prepareStatement(
+            "INSERT INTO bookings(username,bus_id,seat_no,travel_date,fare) VALUES(?,?,?,?,?)",
+            java.sql.Statement.RETURN_GENERATED_KEYS)) {
+
+        pst.setString(1, username);
+        pst.setInt(2, busId);
+        pst.setInt(3, selectedSeat);
+        pst.setDate(4, java.sql.Date.valueOf(travelDate));
+        pst.setInt(5, fare);
+
+        int affected = pst.executeUpdate();
+        if (affected > 0) {
+            java.sql.ResultSet gen = pst.getGeneratedKeys();
+            int bookingId = -1;
+            if (gen.next()) bookingId = gen.getInt(1);
+            javax.swing.JOptionPane.showMessageDialog(this, "Booked! ID: " + bookingId);
+            new TicketFrame(bookingId, username, busName, selectedSeat, travelDate, fare).setVisible(true);
+            dispose();
+            
+        } else {
+            javax.swing.JOptionPane.showMessageDialog(this, "Booking failed.");
+        }
+    }
+
+} catch (Exception ex) {
+    ex.printStackTrace();
+    javax.swing.JOptionPane.showMessageDialog(this, "Error during booking. See console.");
+}        // TODO add your handling code here:
+    }//GEN-LAST:event_btnConfirmActionPerformed
+
+    private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
+
+new SearchBusFrame(username).setVisible(true); // safer: show search page
+dispose();        // TODO add your handling code here:
+    }//GEN-LAST:event_btnBackActionPerformed
+
+    private void s5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_s5ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_s5ActionPerformed
+
+    /**
+     * @param args the command line arguments
+     */
+    
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnBack;
+    private javax.swing.JButton btnConfirm;
+    private javax.swing.JLabel lblSelectedSeat;
+    private javax.swing.JButton s1;
+    private javax.swing.JButton s10;
+    private javax.swing.JButton s11;
+    private javax.swing.JButton s12;
+    private javax.swing.JButton s13;
+    private javax.swing.JButton s14;
+    private javax.swing.JButton s15;
+    private javax.swing.JButton s16;
+    private javax.swing.JButton s17;
+    private javax.swing.JButton s18;
+    private javax.swing.JButton s19;
+    private javax.swing.JButton s2;
+    private javax.swing.JButton s20;
+    private javax.swing.JButton s3;
+    private javax.swing.JButton s4;
+    private javax.swing.JButton s5;
+    private javax.swing.JButton s6;
+    private javax.swing.JButton s7;
+    private javax.swing.JButton s8;
+    private javax.swing.JButton s9;
+    // End of variables declaration//GEN-END:variables
+}
