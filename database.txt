@@ -1,0 +1,309 @@
+CREATE DATABASE busdb;
+
+USE busdb;
+
+CREATE TABLE users(
+id INT AUTO_INCREMENT PRIMARY KEY,
+username VARCHAR(50),
+password VARCHAR(50)
+);
+
+CREATE TABLE buses(
+bus_id INT AUTO_INCREMENT PRIMARY KEY,
+bus_name VARCHAR(50),
+source VARCHAR(50),
+destination VARCHAR(50),
+time VARCHAR(20),
+fare INT
+);
+
+CREATE TABLE bookings(
+booking_id INT AUTO_INCREMENT PRIMARY KEY,
+username VARCHAR(50),
+bus_name VARCHAR(50),
+seat_no INT,
+fare INT
+);
+
+INSERT INTO buses(bus_name,source,destination,time,fare)
+VALUES
+('VRL Travels','Bangalore','Mangalore','10:00 PM',850),
+('KSRTC','Bangalore','Mysore','6:00 PM',350),
+('SRS Travels','Bangalore','Udupi','9:00 PM',700);
+
+
+ALTER TABLE users ADD COLUMN role VARCHAR(20);
+INSERT INTO users(username,password,role)
+VALUES ('admin','admin','admin');
+
+INSERT INTO users(username,password,role)
+VALUES ('user','1234','user');
+
+USE busdb;
+DESCRIBE buses;
+
+DROP TABLE buses;
+
+CREATE TABLE buses(
+bus_id INT AUTO_INCREMENT PRIMARY KEY,
+bus_name VARCHAR(50),
+source VARCHAR(50),
+destination VARCHAR(50),
+depart_time VARCHAR(20),
+fare INT,
+seats INT
+);
+
+INSERT INTO buses(bus_name,source,destination,depart_time,fare,seats)
+VALUES
+('VRL Travels','Chennai','Hyderabad','10:00 PM',850,20),
+('KSRTC','Chennai','Hyderabad','6:00 PM',600,20),
+('KSRTC','Bengaluru','Shimoga','7:00 PM',600,20),
+('KSRTC','Bengaluru','Chennai','9:00 PM',600,20),
+('KSRTC','Bengaluru','Chennai','8:00 PM',700,20),
+('VRL','Bengaluru','Chennai','6:00 AM',580,20),
+('Seagul','Bengaluru','Chennai','12:00 PM',900,20),
+('VRL Travels','Mysore','Hyderabad','10:00 PM',850,20);
+
+SELECT * From buses;
+ALTER TABLE buses CHANGE time depart_time VARCHAR(20);
+ALTER TABLE buses ADD seats INT DEFAULT 20;
+
+DESCRIBE buses;
+DESCRIBE bookings;
+
+DROP TABLE bookings;
+
+CREATE TABLE bookings(
+booking_id INT AUTO_INCREMENT PRIMARY KEY,
+username VARCHAR(50),
+bus_id INT,
+seat_no INT,
+travel_date DATE,
+fare INT
+);
+SELECT * FROM bookings;
+
+INSERT INTO users(username,password,role) VALUES
+('abhilash','1234','user'),
+('rahul','1234','user'),
+('goutham','1234','user'),
+('varun','1234','user'),
+('rakshith','1234','user'),
+('vishal','1234','user'),
+('admin','admin','admin'),
+('test','1234','user'),
+('guest','1234','user');
+
+INSERT INTO buses(bus_name,source,destination,depart_time,fare,seats) VALUES
+('VRL Travels','Bengaluru','Hyderabad','06:00 AM',850,20),
+('KSRTC','Bengaluru','Mysuru','07:00 AM',350,20),
+('KSRTC','Bengaluru','Shivamogga','08:00 AM',500,20),
+('VRL Travels','Bengaluru','Chennai','09:00 AM',650,20),
+('Seagul','Bengaluru','Mangaluru','10:00 AM',700,20),
+('SRS Travels','Bengaluru','Hubli','11:00 AM',750,20),
+('KSRTC','Bengaluru','Belagavi','12:00 PM',850,20),
+('VRL Travels','Bengaluru','Pune','01:00 PM',1200,20),
+('KSRTC','Bengaluru','Goa','02:00 PM',1400,20),
+('SRS Travels','Bengaluru','Coimbatore','03:00 PM',600,20),
+
+('VRL Travels','Chennai','Hyderabad','10:00 PM',850,20),
+('KSRTC','Chennai','Bengaluru','06:00 AM',600,20),
+('SRS Travels','Chennai','Coimbatore','07:00 AM',500,20),
+('VRL Travels','Chennai','Madurai','08:00 AM',650,20),
+('Seagul','Chennai','Trichy','09:00 AM',450,20),
+('KSRTC','Chennai','Salem','10:00 AM',400,20),
+('VRL Travels','Chennai','Tirupati','11:00 AM',300,20),
+('SRS Travels','Chennai','Pondicherry','12:00 PM',250,20),
+('KSRTC','Chennai','Vellore','01:00 PM',220,20),
+('VRL Travels','Chennai','Bangalore','02:00 PM',650,20),
+
+('KSRTC','Hyderabad','Bengaluru','06:00 PM',850,20),
+('VRL Travels','Hyderabad','Chennai','07:00 PM',900,20),
+('SRS Travels','Hyderabad','Pune','08:00 PM',1100,20),
+('KSRTC','Hyderabad','Vijayawada','09:00 PM',500,20),
+('VRL Travels','Hyderabad','Warangal','10:00 PM',350,20),
+('Seagul','Hyderabad','Tirupati','06:30 AM',650,20),
+('KSRTC','Hyderabad','Hubli','07:30 AM',950,20),
+('VRL Travels','Hyderabad','Goa','08:30 AM',1300,20),
+('SRS Travels','Hyderabad','Nagpur','09:30 AM',1200,20),
+('KSRTC','Hyderabad','Mumbai','10:30 AM',1400,20),
+
+('VRL Travels','Mysuru','Bengaluru','06:00 AM',350,20),
+('KSRTC','Mysuru','Mangaluru','07:00 AM',600,20),
+('SRS Travels','Mysuru','Coimbatore','08:00 AM',450,20),
+('VRL Travels','Mysuru','Chennai','09:00 AM',700,20),
+('Seagul','Mysuru','Madurai','10:00 AM',650,20),
+('KSRTC','Mysuru','Ooty','11:00 AM',300,20),
+('VRL Travels','Mysuru','Salem','12:00 PM',450,20),
+('SRS Travels','Mysuru','Tirupati','01:00 PM',600,20),
+('KSRTC','Mysuru','Hyderabad','02:00 PM',900,20),
+('VRL Travels','Mysuru','Hubli','03:00 PM',750,20),
+
+('KSRTC','Mangaluru','Bengaluru','06:00 AM',700,20),
+('VRL Travels','Mangaluru','Mysuru','07:00 AM',600,20),
+('SRS Travels','Mangaluru','Goa','08:00 AM',500,20),
+('KSRTC','Mangaluru','Udupi','09:00 AM',120,20),
+('VRL Travels','Mangaluru','Hubli','10:00 AM',650,20),
+('Seagul','Mangaluru','Belagavi','11:00 AM',700,20),
+('KSRTC','Mangaluru','Shimoga','12:00 PM',550,20),
+('VRL Travels','Mangaluru','Chennai','01:00 PM',950,20),
+('SRS Travels','Mangaluru','Hyderabad','02:00 PM',1100,20),
+('KSRTC','Mangaluru','Coimbatore','03:00 PM',800,20),
+
+('VRL Travels','Hubli','Bengaluru','06:00 AM',750,20),
+('KSRTC','Hubli','Belagavi','07:00 AM',250,20),
+('SRS Travels','Hubli','Goa','08:00 AM',400,20),
+('VRL Travels','Hubli','Pune','09:00 AM',650,20),
+('KSRTC','Hubli','Mumbai','10:00 AM',900,20),
+('Seagul','Hubli','Hyderabad','11:00 AM',950,20),
+('KSRTC','Hubli','Chennai','12:00 PM',1100,20),
+('VRL Travels','Hubli','Mysuru','01:00 PM',750,20),
+('SRS Travels','Hubli','Mangaluru','02:00 PM',650,20),
+('KSRTC','Hubli','Shimoga','03:00 PM',450,20),
+
+('VRL Travels','Pune','Bengaluru','06:00 PM',1200,20),
+('KSRTC','Pune','Hyderabad','07:00 PM',1100,20),
+('SRS Travels','Pune','Mumbai','08:00 PM',300,20),
+('VRL Travels','Pune','Goa','09:00 PM',700,20),
+('KSRTC','Pune','Hubli','10:00 PM',650,20),
+('Seagul','Pune','Belagavi','11:00 PM',550,20),
+('KSRTC','Pune','Chennai','06:30 AM',1300,20),
+('VRL Travels','Pune','Nagpur','07:30 AM',1000,20),
+('SRS Travels','Pune','Indore','08:30 AM',1100,20),
+('KSRTC','Pune','Ahmedabad','09:30 AM',1200,20),
+
+('VRL Travels','Goa','Bengaluru','06:00 AM',1400,20),
+('KSRTC','Goa','Hubli','07:00 AM',400,20),
+('SRS Travels','Goa','Belagavi','08:00 AM',350,20),
+('VRL Travels','Goa','Pune','09:00 AM',700,20),
+('KSRTC','Goa','Mumbai','10:00 AM',800,20),
+('Seagul','Goa','Hyderabad','11:00 AM',1300,20),
+('KSRTC','Goa','Chennai','12:00 PM',1400,20),
+('VRL Travels','Goa','Mangaluru','01:00 PM',500,20),
+('SRS Travels','Goa','Mysuru','02:00 PM',900,20),
+('KSRTC','Goa','Shimoga','03:00 PM',750,20),
+
+('VRL Travels','Shimoga','Bengaluru','06:00 AM',500,20),
+('KSRTC','Shimoga','Mangaluru','07:00 AM',550,20),
+('SRS Travels','Shimoga','Hubli','08:00 AM',450,20),
+('VRL Travels','Shimoga','Belagavi','09:00 AM',650,20),
+('KSRTC','Shimoga','Goa','10:00 AM',750,20),
+('Seagul','Shimoga','Chennai','11:00 AM',900,20),
+('KSRTC','Shimoga','Hyderabad','12:00 PM',950,20),
+('VRL Travels','Shimoga','Mysuru','01:00 PM',600,20),
+('SRS Travels','Shimoga','Coimbatore','02:00 PM',850,20),
+('KSRTC','Shimoga','Madurai','03:00 PM',1000,20);
+
+INSERT INTO users(username,password,role) VALUES
+('abhilash','1234','user'),
+('rahul','1234','user'),
+('goutham','1234','user'),
+('varun','1234','user'),
+('rakshith','1234','user'),
+('vishal','1234','user'),
+('karthik','1234','user'),
+('manoj','1234','user'),
+('suresh','1234','user'),
+('ramesh','1234','user'),
+
+('naveen','1234','user'),
+('darshan','1234','user'),
+('pavan','1234','user'),
+('nikhil','1234','user'),
+('ajay','1234','user'),
+('vijay','1234','user'),
+('praveen','1234','user'),
+('arjun','1234','user'),
+('tejas','1234','user'),
+('harish','1234','user'),
+
+('lokesh','1234','user'),
+('sachin','1234','user'),
+('anil','1234','user'),
+('sunil','1234','user'),
+('mahesh','1234','user'),
+('deepak','1234','user'),
+('rohit','1234','user'),
+('amit','1234','user'),
+('sanjay','1234','user'),
+('vinay','1234','user'),
+
+('akash','1234','user'),
+('rakesh','1234','user'),
+('nithin','1234','user'),
+('yash','1234','user'),
+('sharath','1234','user'),
+('chetan','1234','user'),
+('prashanth','1234','user'),
+('kiran','1234','user'),
+('dinesh','1234','user'),
+('ganesh','1234','user'),
+
+('raghu','1234','user'),
+('aravind','1234','user'),
+('tarun','1234','user'),
+('sandeep','1234','user'),
+('mohan','1234','user'),
+('vivek','1234','user'),
+('shreyas','1234','user'),
+('anand','1234','user'),
+('siddharth','1234','user'),
+('girish','1234','user'),
+
+('bharath','1234','user'),
+('chandan','1234','user'),
+('devraj','1234','user'),
+('hari','1234','user'),
+('jagan','1234','user'),
+('manish','1234','user'),
+('naresh','1234','user'),
+('omkar','1234','user'),
+('prasad','1234','user'),
+('rajesh','1234','user'),
+
+('ravi','1234','user'),
+('santosh','1234','user'),
+('shashi','1234','user'),
+('srikanth','1234','user'),
+('uday','1234','user'),
+('vaibhav','1234','user'),
+('yogesh','1234','user'),
+('abhinav','1234','user'),
+('aditya','1234','user'),
+('alok','1234','user'),
+
+('ankit','1234','user'),
+('ashwin','1234','user'),
+('balaji','1234','user'),
+('charan','1234','user'),
+('dhruv','1234','user'),
+('farhan','1234','user'),
+('gaurav','1234','user'),
+('hemanth','1234','user'),
+('imran','1234','user'),
+('jai','1234','user'),
+
+('keshav','1234','user'),
+('lakshman','1234','user'),
+('madan','1234','user'),
+('nandan','1234','user'),
+('pranav','1234','user'),
+('rahulraj','1234','user'),
+('sagar','1234','user'),
+('tanmay','1234','user'),
+('utkarsh','1234','user'),
+('varadesh','1234','user'),
+
+('yatin','1234','user'),
+('zubin','1234','user'),
+('arav','1234','user'),
+('dev','1234','user'),
+('ishan','1234','user'),
+('krishna','1234','user'),
+('madhav','1234','user'),
+('neel','1234','user'),
+('om','1234','user'),
+('shiv','1234','user'),
+
+('admin','admin','admin');
